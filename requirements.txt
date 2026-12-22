@@ -1,0 +1,13 @@
+# App (keep in sync with "dependencies" in pyproject.toml)
+numpy>=1.24
+matplotlib>=3.7
+pyyaml>=6.0
+Pillow>=10.0
+
+# Tests
+pytest>=7.4
+
+# Notebooks
+notebook>=7.0
+ipykernel>=6.0
+ipywidgets>=8.0

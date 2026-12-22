@@ -1,0 +1,33 @@
+grid_preset: random_large
+grid_rows: 30
+grid_cols: 30
+start: [1, 1]
+goal: [28, 28]
+targets: []
+planner_name: astar
+astar_weight: 1.0
+controller_name: pid
+estimator_name: none
+control_state_mode: true
+allow_diagonal: true
+obstacle_proximity_weighting: true
+obstacle_weight_radius: 2
+obstacle_max_penalty: 4.0
+water_cost: 10.0
+show_cost_heatmap: true
+show_search_trace: true
+search_progress_percent: 100.0
+dt: 0.05
+max_simulation_time: 200.0
+waypoint_tolerance: 0.2
+max_linear_speed: 2.0
+max_angular_speed: 2.5
+path_lookahead_cells: 12
+kp_heading: 2.0
+ki_heading: 0.5
+kd_heading: 0.5
+sensor_noise_std: 0.05
+# Remove sensor_seed to get different noise on every run.
+sensor_seed: 42
+# Omit kalman_measurement_noise to keep it synchronized to sensor_noise_std^2.
+# Set an explicit variance only to demonstrate a deliberately mismatched filter.

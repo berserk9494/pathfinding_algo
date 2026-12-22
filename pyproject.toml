@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pathfinding-sim"
+description = "Grid pathfinding and differential-drive robot simulation with an interactive GUI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+# Only what the app itself needs; requirements.txt adds the test and notebook tools.
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+pathfinding-sim = "pathfinding_sim.main:main"
+
+[tool.setuptools]
+# Package only the data files listed below, never stray local files.
+include-package-data = false
+
+[tool.setuptools.package-data]
+"pathfinding_sim.maps" = ["san_francisco.png"]
+
+[tool.setuptools.packages.find]
+include = ["pathfinding_sim*"]
+exclude = ["pathfinding_sim.tests*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pathfinding_sim.__version__" }
+[tool.pytest.ini_options]
+testpaths = ["pathfinding_sim/tests"]
